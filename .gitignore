@@ -1,0 +1,12 @@
+# OS / Editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Build / release archives
+*.zip
+*.tar.gz
+*.tgz
