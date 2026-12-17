@@ -112,6 +112,12 @@ set "COUNTRY=JP" && 6ghz-fresh.bat
 
 ---
 
+## 🙏 致谢与来源说明
+
+- **特别感谢 `pico-box` 作者**：本工具包基于 **`pico-box` 作者公开的临时提权与工具方案** 整理、适配并优化而来，保留了其核心设备端二进制与内核适配成果。在此向 `pico-box` 原作者致以诚挚感谢！
+
+---
+
 ## 📄 开源协议与实测环境
 
 - 本仓库脚本部分采用 **GPL-2.0-only** 协议（详见 [LICENSE](LICENSE)）；`platform-tools/` 目录文件归属于 Google Android SDK Platform-Tools，遵循 [platform-tools/NOTICE.txt](platform-tools/NOTICE.txt)。
