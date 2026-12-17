@@ -114,7 +114,7 @@ set "COUNTRY=JP" && 6ghz-fresh.bat
 
 ## 🙏 致谢与来源说明
 
-- **特别感谢 `pico-box` 作者**：本工具包基于 **`pico-box` 作者公开的临时提权与工具方案** 整理、适配并优化而来，保留了其核心设备端二进制与内核适配成果。在此向 `pico-box` 原作者致以诚挚感谢！
+- **特别感谢 [`pico-box`](https://github.com/Dounx/pico-box) 作者（[@Dounx](https://github.com/Dounx)）**：本工具包基于原仓库 [https://github.com/Dounx/pico-box](https://github.com/Dounx/pico-box) 公开的工具与临时提权方案整理、适配并优化而来，保留了其核心设备端二进制与内核适配成果。在此向原作者致以诚挚感谢！
 
 ---
 

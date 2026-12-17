@@ -167,6 +167,7 @@
     本工具包基于 pico-box 作者公开的工具与临时提权方案整理、适配并优化而来，
     保留了其核心设备端二进制与内核适配成果。在此向 pico-box 原作者致以特别
     感谢！
+    原项目仓库：https://github.com/Dounx/pico-box
 
 —— 已在 PICO Space Pro B3110（固件内核 6.12.58-android16-6-maybe-dirty-4k）
    与 Windows 11 + Git Bash 环境下完成真机端到端实测验证。
