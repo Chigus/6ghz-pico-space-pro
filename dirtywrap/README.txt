@@ -112,6 +112,9 @@
   只有最后一步（写入国家码 override）相同。
 
 【来源与致谢】
+  · 原工具包（仓库根目录的 6ghz-fresh / 6ghz-on）：本目录是在它的基础上迭代的，沿用了同样的用法
+    和最后一步写入国家码的命令；原路线来自 CVE-2026-99491 的作者（woshigenm、Aoki-Shinshi）
+    和 Dounx/pico-box。在此致谢。
   · 漏洞 PoC：DirtyWrap by Juan Agustin Niccolini（MIT License）
       https://github.com/agusnicco/DirtyWrap   技术文章 https://agus.red/DirtyWrap
       src\reference-poc\ 为其原样副本；src\dw.c 是它向 Android/arm64 的 C 移植。
