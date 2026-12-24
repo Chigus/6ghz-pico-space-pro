@@ -11,32 +11,44 @@
 
 ---
 
-## ⚡ 精简版 · 30 秒速览
+## ⚡ 精简版 · 30 秒速览（先看系统版本！）
+
+> [!IMPORTANT]
+> **请先按头显固件版本选脚本（文件名已直接标明适用版本）：**
+> | 头显固件版本（设置 → 关于本机 / 构建号） | 应该用哪个目录和脚本？ | 底层路线 |
+> | --- | --- | --- |
+> | **2026-12-18 之前旧固件**（构建号 `< 20261218032653`） | **根目录**：首次用 `6ghz-旧固件1218前-首跑fresh.bat`，重启重放用 `6ghz-旧固件1218前-重跑on.bat` | CVE-2026-99491 |
+> | **2026-12-18 及之后新固件**（构建号 `20261218032653`，2026-12-22 推送更新） | **`dirtywrap/` 目录**：`dirtywrap/6ghz-新固件1218后-开启apply.bat` | DirtyWrap（页缓存覆写） |
+>
+> *2026-12-22 推送的新固件重新编译了内核，旧版 `fresh/on` 会停在 `[-] KASLR leak failed`，请直接进入 `dirtywrap/` 目录使用新固件脚本；未升级的旧固件请继续使用根目录脚本。*
 
 ### 选哪个文件？
-- **首次使用 / 不确定状态 / 系统刚 OTA 升级** → 双击 `6ghz-fresh.bat`（macOS/Linux 跑 `./6ghz-fresh.sh`）
-- **此前已部署过、头显重启后快速重开** → 双击 `6ghz-on.bat`（macOS/Linux 跑 `./6ghz-on.sh`）
+- **旧固件首次使用 / 不确定状态** → 双击 `6ghz-旧固件1218前-首跑fresh.bat`（macOS/Linux 跑 `./6ghz-旧固件1218前-首跑fresh.sh`）
+- **旧固件已部署过、重启后快速重开** → 双击 `6ghz-旧固件1218前-重跑on.bat`（macOS/Linux 跑 `./6ghz-旧固件1218前-重跑on.sh`）
+- **新固件（`20261218032653` 及之后）** → 进入 `dirtywrap/` 双击 `6ghz-新固件1218后-开启apply.bat`（macOS/Linux 跑 `./dirtywrap/6ghz-新固件1218后-apply.sh`）
 
 ### 三步使用
 1. **准备环境**：Windows 安装 [Git for Windows](https://git-scm.com/downloads)；头显在「开发者选项」开启 **USB 调试**，并保存好未保存的应用数据。
 2. **连接授权**：用**可传数据的 USB 线**连接头显与电脑，戴上头显在「允许 USB 调试吗？」弹窗中点 **允许**。
-3. **运行等待**：双击 `6ghz-fresh.bat`（约 1～5 分钟）。中途可能自动黑屏重启，请勿拔线，等待末尾出现 **`整体结论：...（退出码 0）`** 即完成写入。
+3. **运行等待**：双击对应固件版本的 `.bat` 脚本（旧固件约 1～5 分钟，新固件约 10 秒～3 分钟），等待末尾出现 **`整体结论：...（退出码 0）`** 即完成写入。
 
 > [!TIP]
-> 连上 Wi-Fi 后请到**路由器管理后台「已连接设备」**中核实头显是否真连在 6GHz 频段。内存国家码在重启后失效，重启后重跑 `6ghz-on.bat` 即可。
+> 连上 Wi-Fi 后请到**路由器管理后台「已连接设备」**中核实头显是否真连在 6GHz 频段。内存国家码在重启后失效，重启后重跑对应版本的脚本即可。
 
 ---
 
 ## 📦 文件用途一览
 
-| 文件 / 目录 | 适用平台 | 用途说明 |
+| 文件 / 目录 | 适用固件 / 平台 | 用途说明 |
 | --- | --- | --- |
-| `6ghz-fresh.bat` | Windows | **全量首跑版**启动器（自动定位 Git Bash / WSL 并调用 `6ghz-fresh.sh`） |
-| `6ghz-fresh.sh` | macOS / Linux | **全量首跑版**核心脚本（自包含内嵌设备端文件；不可用管道运行） |
-| `6ghz-on.bat` | Windows | **轻量重跑版**启动器（调用 `6ghz-on.sh`，用于重启后重放、`--status`、`--reset`） |
-| `6ghz-on.sh` | macOS / Linux | **轻量重跑版**核心脚本（不含内嵌文件，若文件缺失或损坏会安全中止） |
-| `platform-tools/` | Windows | 精简版官方 ADB 组件（免安装，脚本自动调用） |
-| `README.txt` | 全部 | 随压缩包附带的纯文本说明（精简版 + 详细版） |
+| `6ghz-旧固件1218前-首跑fresh.bat` / `.sh` | 旧固件（`< 20261218032653`） | **旧固件全量首跑版**（自包含内嵌文件，全新设备或修复时用） |
+| `6ghz-旧固件1218前-重跑on.bat` / `.sh` | 旧固件（`< 20261218032653`） | **旧固件轻量重跑版**（重启重放、`--status` 查询、`--reset` 清除） |
+| `dirtywrap/6ghz-新固件1218后-开启apply.bat` | 新固件（`>= 20261218032653`） | **新固件一键开启**（写入内存国家码 `US` 并自动还原系统程序） |
+| `dirtywrap/6ghz-新固件1218后-查询status.bat` | 新固件（`>= 20261218032653`） | **新固件只读查询**（查看国家码与当前连接频段） |
+| `dirtywrap/6ghz-新固件1218后-还原restore.bat` | 新固件（`>= 20261218032653`） | **新固件异常还原**（仅中途中断时使用，正常结束会自动还原） |
+| `dirtywrap/6ghz-新固件1218后-apply.sh` | 新固件（macOS / Linux / Git Bash） | 新固件核心脚本（支持默认开启 / `--status` / `--restore`） |
+| `platform-tools/` | Windows（新旧版共用） | 精简版官方 ADB 组件（免安装，脚本自动调用） |
+| `README.txt` / `dirtywrap/README.txt` | 全部 | 纯文本详细说明 |
 
 ---
 
@@ -114,7 +126,8 @@ set "COUNTRY=JP" && 6ghz-fresh.bat
 
 ## 🙏 致谢与来源说明
 
-- **特别感谢 [`pico-box`](https://github.com/Dounx/pico-box) 作者（[@Dounx](https://github.com/Dounx)）**：本工具包基于原仓库 [https://github.com/Dounx/pico-box](https://github.com/Dounx/pico-box) 公开的工具与临时提权方案整理、适配并优化而来，保留了其核心设备端二进制与内核适配成果。在此向原作者致以诚挚感谢！
+- **特别感谢 [`pico-box`](https://github.com/Dounx/pico-box) 作者（[@Dounx](https://github.com/Dounx)）**：旧固件方案基于原仓库 [https://github.com/Dounx/pico-box](https://github.com/Dounx/pico-box) 公开的工具与临时提权方案整理、适配并优化而来。
+- **特别感谢 [@feiliong](https://github.com/feiliong) 与 [DirtyWrap](https://github.com/agusnicco/DirtyWrap) 原作者（Juan Agustin Niccolini）**：`dirtywrap/` 目录由 [@feiliong](https://github.com/feiliong) 贡献适配 2026-12-18（`20261218032653`）新固件，页缓存覆写工具移植自 DirtyWrap 公开 PoC。
 
 ---
 

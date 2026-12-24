@@ -1,11 +1,13 @@
 #!/usr/bin/env bash
 # SPDX-License-Identifier: GPL-2.0-only
-# 6ghz-apply.sh — PICO Space Pro（B3110）6GHz Wi-Fi 国家码临时覆盖工具（DirtyWrap 版）
+# 6ghz-新固件1218后-apply.sh — PICO Space Pro（B3110）新固件（>= 20261218032653）6GHz 国家码工具
 #
 # 用法：
-#   6ghz-apply.sh            写入国家码 override = US（默认模式）
-#   6ghz-apply.sh --status   只读：显示国家码与当前连接频段，不改动任何东西
-#   6ghz-apply.sh --restore  只做还原：把被改写的系统程序写回原始内容
+#   ./6ghz-新固件1218后-apply.sh            写入国家码 override = US（默认模式）
+#   ./6ghz-新固件1218后-apply.sh --status   只读：显示国家码与当前连接频段，不改动任何东西
+#   ./6ghz-新固件1218后-apply.sh --restore  只做还原：把被改写的系统程序写回原始内容
+#
+# 适用固件：2026-12-18 及之后系统（构建号 20261218032653）；旧固件请用根目录 6ghz-旧固件1218前-* 脚本。
 #
 # 可用环境变量覆盖：ADB=<adb 可执行文件路径>  SERIAL=<adb 设备序列号>
 #
@@ -91,7 +93,11 @@ push_tools() {
     local f n=0
     sh_ "mkdir -p $D" >/dev/null
     for f in "$PKG"/device/*; do
-        adb push "$(cygpath -m "$f")" "$D/$(basename "$f")" >/dev/null 2>&1 \
+        local src_f="$f"
+        if command -v cygpath >/dev/null 2>&1; then
+            src_f="$(cygpath -m "$f")"
+        fi
+        adb push "$src_f" "$D/$(basename "$f")" >/dev/null 2>&1 \
             || die "推送 $(basename "$f") 失败（USB 连接异常？）"
         n=$((n + 1))
     done
